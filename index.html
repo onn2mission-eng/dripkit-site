@@ -1,0 +1,2884 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DripKit — High-Craft Digital Assets for Creators & Builders</title>
+  <!-- Google Fonts: Syne & Space Grotesk for bold Neo-Brutalist Display, Plus Jakarta Sans for clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & DESIGN SYSTEM TOKENS
+       ========================================================================== */
+    :root {
+      --primary: #7f00ff;
+      --primary-hover: #962eff;
+      --primary-glow: rgba(127, 0, 255, 0.45);
+      --accent: #efff00;
+      --accent-hover: #f5ff59;
+      --accent-glow: rgba(239, 255, 0, 0.35);
+
+      --bg-dark: #0a090d;
+      --bg-card: #13111a;
+      --bg-elevated: #1c1926;
+      --bg-glass: rgba(19, 17, 26, 0.78);
+
+      --text-main: #ffffff;
+      --text-muted: #a8a3b8;
+      --text-dark: #0a090d;
+
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.22);
+
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-hero: 'Syne', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-pill: 9999px;
+
+      --transition-fast: 0.18s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --transition-smooth: 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Cyberpunk / Neo-Brutalist Background Grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Typography Helpers */
+    .font-display {
+      font-family: var(--font-display);
+    }
+    .font-hero {
+      font-family: var(--font-hero);
+    }
+    .text-primary {
+      color: var(--primary);
+    }
+    .text-accent {
+      color: var(--accent);
+    }
+    .text-muted {
+      color: var(--text-muted);
+    }
+
+    /* Neo-Brutalist & Glow Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+      user-select: none;
+      min-height: 46px;
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: var(--text-dark);
+      border: 2px solid var(--accent);
+      box-shadow: 4px 4px 0px var(--primary);
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--primary), 0 0 24px var(--accent-glow);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--text-main);
+      border: 2px solid var(--primary);
+      box-shadow: 4px 4px 0px var(--accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--accent), 0 0 24px var(--primary-glow);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--bg-elevated);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Section Headers */
+    .section-padding {
+      padding: 88px 0;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(127, 0, 255, 0.16);
+      border: 1px solid rgba(127, 0, 255, 0.45);
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    /* ==========================================================================
+       3. STICKY GLASSMORPHISM NAVBAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-hero);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 3px 3px 0px var(--accent);
+      transition: transform var(--transition-fast);
+    }
+
+    .brand-logo:hover .brand-logo-icon {
+      transform: rotate(-6deg) scale(1.05);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-link {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      transition: color var(--transition-fast);
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-link:hover {
+      color: var(--accent);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-trigger {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-strong);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all var(--transition-fast);
+      min-height: 44px;
+    }
+
+    .cart-trigger:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 18px rgba(239, 255, 0, 0.2);
+    }
+
+    .cart-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: var(--text-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobile Drawer Navigation */
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 20px 24px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .mobile-nav.open {
+      display: flex;
+    }
+
+    .mobile-nav a {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.05rem;
+      background: var(--bg-elevated);
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION & INTERACTIVE LIVE SHOWCASE WIDGET
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding: 72px 0 88px;
+      overflow: hidden;
+    }
+
+    /* Ambient Glow Orbs */
+    .hero-orb-1 {
+      position: absolute;
+      top: -120px;
+      left: -100px;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(127, 0, 255, 0.32) 0%, transparent 70%);
+      filter: blur(50px);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero-orb-2 {
+      position: absolute;
+      bottom: -80px;
+      right: -80px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(239, 255, 0, 0.16) 0%, transparent 70%);
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .drop-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 24px;
+      box-shadow: 0 0 20px rgba(239, 255, 0, 0.15);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.5; }
+    }
+
+    .hero-headline {
+      font-family: var(--font-hero);
+      font-size: clamp(2.5rem, 5.2vw, 4.35rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      margin-bottom: 22px;
+    }
+
+    .hero-headline .highlight-violet {
+      color: #b86bff;
+      text-shadow: 0 0 32px rgba(127, 0, 255, 0.6);
+    }
+
+    .hero-headline .highlight-acid {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--text-dark);
+      padding: 0 12px;
+      border-radius: 10px;
+      transform: rotate(-1.2deg);
+      box-shadow: 4px 4px 0px var(--primary);
+    }
+
+    .hero-sub {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 34px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric-item h4 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .metric-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Hero Showcase Card */
+    .showcase-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 10px 10px 0px var(--primary), 0 24px 60px rgba(0, 0, 0, 0.65);
+      position: relative;
+      transition: transform var(--transition-smooth);
+    }
+
+    .showcase-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .showcase-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      background: var(--bg-dark);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .theme-tab {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all var(--transition-fast);
+    }
+
+    .theme-tab.active {
+      background: var(--accent);
+      color: var(--text-dark);
+    }
+
+    .showcase-viewport {
+      border-radius: var(--radius-md);
+      padding: 22px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .showcase-viewport.mode-violet {
+      background: linear-gradient(135deg, #27064d 0%, #120e1c 100%);
+    }
+
+    .showcase-viewport.mode-acid {
+      background: linear-gradient(135deg, #333800 0%, #14131c 100%);
+    }
+
+    .showcase-viewport.mode-cyber {
+      background: linear-gradient(135deg, #1b0b3b 0%, #091e26 100%);
+    }
+
+    .showcase-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .mini-chip {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: var(--font-display);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(6px);
+    }
+
+    .showcase-visual-center {
+      margin: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .showcase-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(10, 9, 13, 0.72);
+      backdrop-filter: blur(10px);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       5. TICKER MARQUEE STRIP
+       ========================================================================== */
+    .marquee-strip {
+      background: var(--accent);
+      color: var(--text-dark);
+      padding: 12px 0;
+      border-top: 2px solid var(--text-dark);
+      border-bottom: 2px solid var(--text-dark);
+      overflow: hidden;
+      white-space: nowrap;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 36px;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       6. PRODUCT CATALOG & FILTER BAR
+       ========================================================================== */
+    .catalog-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 36px;
+      padding: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all var(--transition-fast);
+      min-height: 40px;
+    }
+
+    .filter-pill:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      color: var(--text-main);
+      border-color: var(--accent);
+      box-shadow: 3px 3px 0px var(--accent);
+    }
+
+    .search-sort-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      min-width: 220px;
+    }
+
+    .search-input-wrap svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .catalog-input, .catalog-select {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color var(--transition-fast);
+      min-height: 42px;
+    }
+
+    .catalog-input {
+      padding-left: 38px;
+      width: 100%;
+    }
+
+    .catalog-input:focus, .catalog-select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Product Cards Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-smooth), border-color var(--transition-fast), box-shadow var(--transition-smooth);
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45), 6px 6px 0px var(--primary);
+    }
+
+    .product-thumb {
+      position: relative;
+      height: 210px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .badge-hot {
+      background: var(--accent);
+      color: var(--text-dark);
+    }
+
+    .badge-new {
+      background: var(--primary);
+      color: var(--text-main);
+      border: 1px solid var(--accent);
+    }
+
+    .quick-view-overlay-btn {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      background: rgba(10, 9, 13, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition-fast);
+      z-index: 2;
+    }
+
+    .quick-view-overlay-btn:hover {
+      background: var(--accent);
+      color: var(--text-dark);
+      border-color: var(--accent);
+    }
+
+    .product-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+
+    .product-cat {
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .product-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .product-title {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: color var(--transition-fast);
+    }
+
+    .product-title:hover {
+      color: var(--accent);
+    }
+
+    .product-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .format-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .format-tag {
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #d6d1e6;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .product-price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .product-price {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .product-old-price {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    /* ==========================================================================
+       7. MEGA-BUNDLE SECTION ("THE DRIPKIT UNLIMITED VAULT")
+       ========================================================================== */
+    .bundle-box {
+      background: linear-gradient(135deg, #1b0b33 0%, #12101a 60%, #1c1d0d 100%);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 44px;
+      box-shadow: 12px 12px 0px var(--primary);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bundle-checklist {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 26px 0 30px;
+    }
+
+    .bundle-checklist li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+
+    .check-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(239, 255, 0, 0.16);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bundle-pricing-card {
+      background: var(--bg-dark);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      text-align: center;
+    }
+
+    .license-toggle-wrap {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+      width: 100%;
+    }
+
+    .license-btn {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all var(--transition-fast);
+    }
+
+    .license-btn.active {
+      background: var(--primary);
+      color: var(--text-main);
+      box-shadow: 0 2px 10px var(--primary-glow);
+    }
+
+    .bundle-price-display {
+      font-family: var(--font-hero);
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--accent);
+      margin: 10px 0;
+    }
+
+    /* ==========================================================================
+       8. FEATURES GRID & CREATOR SOCIAL PROOF
+       ========================================================================== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-bottom: 56px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      transition: border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .feature-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .feature-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(127, 0, 255, 0.18);
+      border: 1px solid var(--primary);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .feature-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Testimonials Strip */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .testimonial-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .testimonial-quote {
+      font-size: 0.94rem;
+      color: #e4e0f0;
+      margin-bottom: 18px;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 1.5px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       9. INTERACTIVE FAQ ACCORDION
+       ========================================================================== */
+    .faq-container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color var(--transition-fast);
+    }
+
+    .faq-item.active {
+      border-color: var(--primary);
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      font-weight: 700;
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: transform var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+      background: var(--accent);
+      color: var(--text-dark);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      padding: 0 24px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 220px;
+      padding: 0 24px 22px;
+    }
+
+    /* ==========================================================================
+       10. FOOTER & NEWSLETTER
+       ========================================================================== */
+    .footer {
+      background: #070609;
+      border-top: 1px solid var(--border);
+      padding: 68px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.8fr 1.2fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .newsletter-form input:focus {
+      border-color: var(--accent);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       11. QUICK-VIEW MODAL & SLIDE-OVER SHOPPING CART DRAWER
+       ========================================================================== */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 8, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-smooth);
+    }
+
+    .backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Quick View Modal */
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -46%) scale(0.95);
+      width: calc(100% - 32px);
+      max-width: 760px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-lg);
+      box-shadow: 10px 10px 0px var(--accent), 0 28px 70px rgba(0, 0, 0, 0.85);
+      z-index: 1010;
+      opacity: 0;
+      pointer-events: none;
+      transition: all var(--transition-smooth);
+      padding: 28px;
+    }
+
+    .modal.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-fast);
+    }
+
+    .modal-close:hover {
+      background: var(--accent);
+      color: var(--text-dark);
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .modal-artwork {
+      border-radius: var(--radius-md);
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+    }
+
+    .deliverables-list {
+      list-style: none;
+      margin: 14px 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .deliverables-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Slide-Over Shopping Cart Drawer */
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      background: var(--bg-card);
+      border-left: 2px solid var(--primary);
+      z-index: 1020;
+      transform: translateX(100%);
+      transition: transform var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .cart-item-info h5 {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .cart-item-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .remove-item-btn {
+      color: #ff6b81;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: rgba(255, 107, 129, 0.1);
+    }
+
+    .remove-item-btn:hover {
+      background: rgba(255, 107, 129, 0.22);
+    }
+
+    .cart-footer {
+      padding: 20px 24px 26px;
+      background: var(--bg-dark);
+      border-top: 1px solid var(--border);
+    }
+
+    .promo-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .promo-row input {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      color: var(--text-main);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      outline: none;
+    }
+
+    .promo-row input:focus {
+      border-color: var(--accent);
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--bg-elevated);
+      border: 2px solid var(--accent);
+      color: var(--text-main);
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .bundle-box {
+        grid-template-columns: 1fr;
+        padding: 32px;
+      }
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .section-padding {
+        padding: 64px 0;
+      }
+      .products-grid,
+      .testimonials-grid,
+      .features-grid,
+      .bundle-checklist,
+      .modal-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .showcase-card {
+        box-shadow: 6px 6px 0px var(--primary);
+      }
+      .bundle-box {
+        box-shadow: 6px 6px 0px var(--primary);
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY GLASSMORPHISM NAVBAR
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <!-- Custom Geometric SVG Logo -->
+      <a href="#" class="brand-logo" aria-label="DripKit Home">
+        <div class="brand-logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 12.5C4 16.9183 7.58172 20.5 12 20.5C16.4183 20.5 20 16.9183 20 12.5L12 2Z" fill="#efff00" stroke="#0a090d" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="12" cy="14" r="2.5" fill="#7f00ff"/>
+          </svg>
+        </div>
+        <span>Drip<span class="text-accent">Kit</span></span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#catalog" class="nav-link">Drops &amp; Kits</a>
+        <a href="#bundle" class="nav-link">All-Access Vault</a>
+        <a href="#features" class="nav-link">Why DripKit</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <!-- Cart & Mobile Menu Controls -->
+      <div class="nav-actions">
+        <button id="openCartBtn" class="cart-trigger" aria-label="Open Shopping Cart">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span>Cart</span>
+          <span id="cartCountBadge" class="cart-badge">0</span>
+        </button>
+
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Menu -->
+    <div id="mobileNav" class="mobile-nav">
+      <a href="#catalog" class="mobile-nav-link">Drops &amp; Kits</a>
+      <a href="#bundle" class="mobile-nav-link">All-Access Vault</a>
+      <a href="#features" class="mobile-nav-link">Why DripKit</a>
+      <a href="#faq" class="mobile-nav-link">FAQ</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       HERO SECTION
+       ======================================================================== -->
+  <section class="hero">
+    <div class="hero-orb-1"></div>
+    <div class="hero-orb-2"></div>
+
+    <div class="container hero-grid">
+      <!-- Left Hero Copy -->
+      <div>
+        <div class="drop-pill">
+          <span class="pulse-dot"></span>
+          <span>NEW DROP // V2.4 ASSETS LIVE</span>
+        </div>
+
+        <h1 class="hero-headline">
+          Ship Faster With <span class="highlight-violet">High-Voltage</span> <span class="highlight-acid">Digital Kits.</span>
+        </h1>
+
+        <p class="hero-sub">
+          Production-grade UI design systems, brutalist 3D icon packs, Framer &amp; Notion templates, and cinema-grade shaders crafted for obsessed designers and builders.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#catalog" class="btn btn-accent">
+            <span>Explore Drops</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="#bundle" class="btn btn-outline">
+            <span>Get All-Access Pass</span>
+          </a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <h4>14,200+</h4>
+            <p>Creators &amp; Studios</p>
+          </div>
+          <div class="metric-item">
+            <h4>4.96 ★</h4>
+            <p>Verified Asset Rating</p>
+          </div>
+          <div class="metric-item">
+            <h4>100%</h4>
+            <p>Source Files Included</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Interactive Live Asset Preview Card -->
+      <div class="showcase-card">
+        <div class="showcase-topbar">
+          <div class="window-dots">
+            <span style="background:#ff5f56;"></span>
+            <span style="background:#ffbd2e;"></span>
+            <span style="background:#27c93f;"></span>
+          </div>
+
+          <div class="theme-switcher" role="tablist" aria-label="Preview Theme Switcher">
+            <button class="theme-tab active" data-theme="violet">Electric Violet</button>
+            <button class="theme-tab" data-theme="acid">Acid Volt</button>
+            <button class="theme-tab" data-theme="cyber">Cyber Glass</button>
+          </div>
+        </div>
+
+        <div id="showcaseViewport" class="showcase-viewport mode-violet">
+          <div class="showcase-badge-row">
+            <span class="mini-chip" id="showcaseFormat">FIGMA + REACT + BLENDER</span>
+            <span class="mini-chip" style="color:var(--accent);">V2.4 READY</span>
+          </div>
+
+          <div class="showcase-visual-center" id="showcaseArtwork">
+            <!-- Dynamic SVG Generative Preview injected via JS -->
+          </div>
+
+          <div class="showcase-footer-bar">
+            <div>
+              <div class="font-display" style="font-weight:700; font-size:0.95rem;" id="showcaseAssetName">ChromaUI Design System</div>
+              <div style="font-size:0.78rem; color:var(--text-muted);" id="showcaseAssetStats">420+ Auto-Layout Components &amp; Tokens</div>
+            </div>
+            <button id="showcaseQuickAdd" class="btn btn-accent btn-sm">Add $49</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       INFINITE MARQUEE STRIP
+       ======================================================================== -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span>⚡ INSTANT ZIP DOWNLOAD</span>
+      <span>✦ COMMERCIAL LICENSE INCLUDED</span>
+      <span>⚡ FIGMA • BLENDER • FRAMER • NOTION</span>
+      <span>✦ LIFETIME FREE UPDATES</span>
+      <span>⚡ USE CODE "DRIP20" FOR 20% OFF</span>
+      <span>✦ INSTANT ZIP DOWNLOAD</span>
+      <span>✦ COMMERCIAL LICENSE INCLUDED</span>
+      <span>⚡ FIGMA • BLENDER • FRAMER • NOTION</span>
+      <span>✦ LIFETIME FREE UPDATES</span>
+      <span>⚡ USE CODE "DRIP20" FOR 20% OFF</span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       INTERACTIVE PRODUCT CATALOG
+       ======================================================================== -->
+  <section id="catalog" class="section-padding">
+    <div class="container">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:28px;">
+        <div>
+          <span class="section-tag">CURATED STOREFRONT</span>
+          <h2 class="section-title">Latest <span class="text-accent">DripKit</span> Drops</h2>
+          <p class="text-muted">Filter by discipline, inspect deliverables, and grab instant source files.</p>
+        </div>
+        <div style="font-family:var(--font-display); font-size:0.9rem; color:var(--text-muted);">
+          Showing <strong id="visibleCount" class="text-accent">6</strong> digital assets
+        </div>
+      </div>
+
+      <!-- Filter Pills + Search + Sort Bar -->
+      <div class="catalog-controls">
+        <div class="filter-pills" id="categoryFilters">
+          <button class="filter-pill active" data-category="All">All Drops</button>
+          <button class="filter-pill" data-category="UI Kits">UI Kits</button>
+          <button class="filter-pill" data-category="3D & Icons">3D &amp; Icons</button>
+          <button class="filter-pill" data-category="Templates">Templates</button>
+          <button class="filter-pill" data-category="Creator Packs">Creator Packs</button>
+        </div>
+
+        <div class="search-sort-group">
+          <div class="search-input-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" class="catalog-input" placeholder="Search kits, Figma, 3D..." aria-label="Search digital products" />
+          </div>
+
+          <select id="sortSelect" class="catalog-select" aria-label="Sort digital products">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productsGrid" class="products-grid">
+        <!-- Rendered dynamically via Vanilla JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FEATURED MEGA-BUNDLE SECTION ("THE DRIPKIT UNLIMITED VAULT")
+       ======================================================================== -->
+  <section id="bundle" class="section-padding" style="padding-top: 24px;">
+    <div class="container">
+      <div class="bundle-box">
+        <div>
+          <span class="section-tag" style="background:rgba(239,255,0,0.14); border-color:var(--accent);">
+            SAVE 76% // ALL-ACCESS PASS
+          </span>
+          <h2 class="section-title">The DripKit <span class="text-accent">Unlimited Vault</span></h2>
+          <p class="text-muted" style="font-size:1.02rem;">
+            Unlock every single UI kit, 3D icon pack, Framer template, Notion OS, and future monthly drop in one master archive. One payment, zero subscriptions.
+          </p>
+
+          <ul class="bundle-checklist">
+            <li>
+              <span class="check-icon">✓</span>
+              <span>All 6+ Current Flagship Kits ($314 Value)</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span>Every Future Drop Included Free</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span>Figma, Blender, Framer &amp; Notion Files</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span>Priority Discord &amp; Custom Requests</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bundle-pricing-card">
+          <div class="license-toggle-wrap" role="group" aria-label="Select Bundle License">
+            <button class="license-btn active" data-license="personal">Solo Creator</button>
+            <button class="license-btn" data-license="commercial">Studio / Team (5 Seats)</button>
+          </div>
+
+          <div style="font-size:0.85rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em; font-weight:700;" id="bundleLicenseLabel">
+            Personal &amp; Freelance License
+          </div>
+
+          <div class="bundle-price-display" id="bundlePriceDisplay">$89</div>
+          <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:22px;">
+            <span style="text-decoration:line-through;" id="bundleOldPrice">$314</span> • One-time payment
+          </div>
+
+          <button id="addBundleBtn" class="btn btn-accent" style="width:100%;">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Add Vault Bundle to Cart</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       WHY DRIPKIT / FEATURES GRID & CREATOR TESTIMONIALS
+       ======================================================================== -->
+  <section id="features" class="section-padding">
+    <div class="container">
+      <div style="text-align:center; max-width:640px; margin:0 auto 48px;">
+        <span class="section-tag">ENGINEERED FOR SPEED</span>
+        <h2 class="section-title">Built For <span class="text-primary" style="color:#b86bff;">Modern</span> Workflows</h2>
+        <p class="text-muted">No bloated layers or broken dependencies. Every DripKit release passes a 40-point design &amp; engineering QA checklist.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <h3>Instant Cloud Delivery</h3>
+          <p>Immediate high-speed ZIP &amp; Figma community duplicate links delivered the second you checkout.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <h3>Commercial Rights</h3>
+          <p>Use assets in unlimited client deliverables, SaaS apps, YouTube channels, and commercial launches.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </div>
+          <h3>Lifetime Updates</h3>
+          <p>Whenever Figma, Blender, or Framer ships new features, we update our kits and notify you free.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <h3>Clean Source Files</h3>
+          <p>Named layers, semantic variables, native auto-layout, and clean quad-topology 3D meshes.</p>
+        </div>
+      </div>
+
+      <!-- Creator Testimonials Strip -->
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"ChromaUI cut our SaaS MVP design sprint from 3 weeks down to 4 days. The variable tokens are cleaner than most enterprise kits."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AK</div>
+            <div>
+              <div class="font-display" style="font-weight:700; font-size:0.92rem;">Aria Vance</div>
+              <div style="font-size:0.78rem; color:var(--text-muted);">Staff Product Designer @ LinearFlow</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"Hyper3D Brutalist Icons gave our landing page an instant visual edge. Dropped the GLTFs straight into Three.js with zero cleanup."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:var(--accent); color:var(--text-dark);">MR</div>
+            <div>
+              <div class="font-display" style="font-weight:700; font-size:0.92rem;">Marcus Reyes</div>
+              <div style="font-size:0.78rem; color:var(--text-muted);">Creative Technologist</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"The Unlimited Vault is an absolute steal. Every single month new Framer templates and LUT packs land in my dashboard."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SL</div>
+            <div>
+              <div class="font-display" style="font-weight:700; font-size:0.92rem;">Sora Takahashi</div>
+              <div style="font-size:0.78rem; color:var(--text-muted);">Indie Founder &amp; YouTuber</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       INTERACTIVE FAQ ACCORDION
+       ======================================================================== -->
+  <section id="faq" class="section-padding" style="padding-top: 20px;">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:40px;">
+        <span class="section-tag">GOT QUESTIONS?</span>
+        <h2 class="section-title">Frequently Asked <span class="text-accent">Questions</span></h2>
+      </div>
+
+      <div class="faq-container" id="faqList">
+        <div class="faq-item active">
+          <button class="faq-question">
+            <span>What can I build with a DripKit Commercial License?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            You can use DripKit assets across unlimited commercial client websites, SaaS applications, mobile apps, social content, and pitch decks. The only restriction is reselling or redistributing the raw source files as a competing digital asset pack.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>How do I access my files after purchasing?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Immediately upon completing checkout, you receive direct download links for the organized `.zip` archives (containing `.fig`, `.blend`, `.cube`, or `.framer` files) along with an email receipt containing permanent cloud backup links.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Are future updates really free?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Yes! Whenever we add new components, icons, or compatibility patches to a kit you own, you get lifetime access to the updated version at zero extra cost. Vault Pass holders also receive every brand-new product drop automatically.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>What is your refund policy on digital downloads?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            If a file is corrupted, missing promised deliverables, or incompatible with the stated software version, reach out within 14 days and we will resolve it immediately or issue a full 100% refund.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FOOTER WITH NEWSLETTER SIGNUP
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#" class="brand-logo" style="margin-bottom:14px;">
+            <div class="brand-logo-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L4 12.5C4 16.9183 7.58172 20.5 12 20.5C16.4183 20.5 20 16.9183 20 12.5L12 2Z" fill="#efff00" stroke="#0a090d" stroke-width="2"/>
+              </svg>
+            </div>
+            <span>Drip<span class="text-accent">Kit</span></span>
+          </a>
+          <p class="text-muted" style="font-size:0.9rem; max-width:300px;">
+            High-craft digital design systems, 3D graphics, and creator templates engineered to make your next launch unforgettable.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Catalog</h4>
+          <ul class="footer-links">
+            <li><a href="#catalog">UI Design Systems</a></li>
+            <li><a href="#catalog">3D &amp; Brutalist Icons</a></li>
+            <li><a href="#catalog">Framer &amp; Notion OS</a></li>
+            <li><a href="#bundle">Unlimited Vault Pass</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul class="footer-links">
+            <li><a href="#features">Commercial License</a></li>
+            <li><a href="#faq">Support &amp; FAQ</a></li>
+            <li><a href="#catalog">Changelog v2.4</a></li>
+            <li><a href="#bundle">Affiliate Program</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Get Free Monthly Drops</h4>
+          <p class="text-muted" style="font-size:0.88rem;">
+            Join 14k+ creators getting free Figma freebies, shaders, and early-bird drop codes.
+          </p>
+          <form id="newsletterForm" class="newsletter-form">
+            <input type="email" id="newsletterEmail" placeholder="you@studio.com" required aria-label="Email address" />
+            <button type="submit" class="btn btn-accent btn-sm">Join</button>
+          </form>
+          <div id="newsletterFeedback" style="font-size:0.82rem; color:var(--accent); margin-top:8px; min-height:18px;"></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 DripKit Digital Studio. All rights reserved.</span>
+        <span>Crafted with <span class="text-primary">#7f00ff</span> &amp; <span class="text-accent">#efff00</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       BACKDROP, QUICK-VIEW MODAL & SLIDE-OVER SHOPPING CART DRAWER
+       ======================================================================== -->
+  <div id="globalBackdrop" class="backdrop"></div>
+
+  <!-- Quick-View Modal -->
+  <div id="quickViewModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button id="closeModalBtn" class="modal-close" aria-label="Close modal">✕</button>
+    <div id="modalContent">
+      <!-- Populated dynamically via JS -->
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <aside id="cartDrawer" class="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+    <div class="cart-header">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <h3 class="font-display" style="font-size:1.25rem; font-weight:700;">Your DripKit Cart</h3>
+        <span id="drawerCountBadge" class="cart-badge">0</span>
+      </div>
+      <button id="closeCartBtn" class="modal-close" style="position:static;" aria-label="Close cart">✕</button>
+    </div>
+
+    <div id="cartItemsContainer" class="cart-items">
+      <!-- Cart items or checkout success rendered dynamically via JS -->
+    </div>
+
+    <div id="cartFooter" class="cart-footer">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Promo code (try DRIP20)" aria-label="Promo code" />
+        <button id="applyPromoBtn" class="btn btn-outline btn-sm">Apply</button>
+      </div>
+      <div id="promoMessage" style="font-size:0.8rem; margin-bottom:10px; min-height:16px;"></div>
+
+      <div class="summary-line">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">$0</span>
+      </div>
+      <div class="summary-line" id="discountRow" style="display:none; color:var(--accent);">
+        <span>Discount (DRIP20 - 20%)</span>
+        <span id="cartDiscount">-$0</span>
+      </div>
+      <div class="summary-total">
+        <span>Total (Instant Access)</span>
+        <span id="cartTotal" class="text-accent">$0</span>
+      </div>
+
+      <button id="checkoutBtn" class="btn btn-accent" style="width:100%;">
+        <span>Complete Instant Download</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Floating Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span style="color:var(--accent);">⚡</span>
+    <span id="toastText">Added to cart!</span>
+  </div>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT APPLICATION LOGIC
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. CURATED DIGITAL PRODUCT DATA & CUSTOM SVG GENERATIVE ARTWORKS
+         ---------------------------------------------------------------------- */
+      const PRODUCTS = [
+        {
+          id: "chromaui-system",
+          title: "ChromaUI Design System",
+          category: "UI Kits",
+          price: 49,
+          oldPrice: 79,
+          rating: 4.98,
+          reviews: 312,
+          badge: "BESTSELLER",
+          badgeType: "hot",
+          formats: ["Figma", "React Tailwind", "Tokens JSON"],
+          fileSize: "418 MB",
+          description: "420+ dark-mode & high-contrast auto-layout components, multi-brand variable modes, and production React primitives.",
+          deliverables: [
+            "420+ Responsive Figma Components & Variants",
+            "Dark, Electric Violet & Acid Volt Token Modes",
+            "Copy-paste React + Tailwind CSS Component Library",
+            "Complete Typography & Elevation Scale Guide"
+          ],
+          bgGradient: "linear-gradient(135deg, #2a0854 0%, #13111a 100%)",
+          svgArt: `
+            <svg width="210" height="140" viewBox="0 0 210 140" fill="none">
+              <rect x="15" y="16" width="180" height="108" rx="14" fill="#181424" stroke="#7f00ff" stroke-width="2"/>
+              <rect x="30" y="32" width="68" height="12" rx="6" fill="#efff00"/>
+              <rect x="30" y="52" width="110" height="8" rx="4" fill="#ffffff" fill-opacity="0.25"/>
+              <rect x="30" y="74" width="44" height="32" rx="8" fill="#7f00ff"/>
+              <rect x="82" y="74" width="44" height="32" rx="8" fill="#252036" stroke="#efff00" stroke-width="1.5"/>
+              <rect x="134" y="74" width="44" height="32" rx="8" fill="#efff00"/>
+            </svg>`
+        },
+        {
+          id: "hyper3d-icons",
+          title: "Hyper3D Brutalist Icons",
+          category: "3D & Icons",
+          price: 39,
+          oldPrice: 59,
+          rating: 4.95,
+          reviews: 198,
+          badge: "NEW V2",
+          badgeType: "new",
+          formats: ["Blender", "GLTF / GLB", "4K PNG"],
+          fileSize: "1.2 GB",
+          description: "90 glossy chrome, matte obsidian, and neon-rimmed 3D geometric icons ready for WebGL, Spline, and hero banners.",
+          deliverables: [
+            "90 High-Poly & Optimized Low-Poly .GLB Models",
+            "Native Blender 4.2 Scene with Procedural Shaders",
+            "Transparent 4000x4000px PNGs in 3 Camera Angles",
+            "Three.js & React Three Fiber Starter Snippet"
+          ],
+          bgGradient: "linear-gradient(135deg, #1b1a09 0%, #13111a 100%)",
+          svgArt: `
+            <svg width="210" height="140" viewBox="0 0 210 140" fill="none">
+              <polygon points="105,16 162,48 162,104 105,134 48,104 48,48" fill="#7f00ff" fill-opacity="0.35" stroke="#efff00" stroke-width="2.5"/>
+              <polygon points="105,16 162,48 105,78 48,48" fill="#efff00"/>
+              <polygon points="105,78 162,48 162,104 105,134" fill="#7f00ff"/>
+              <circle cx="105" cy="78" r="14" fill="#0a090d" stroke="#efff00" stroke-width="2"/>
+            </svg>`
+        },
+        {
+          id: "kinetic-framer",
+          title: "Kinetic Framer Portfolio",
+          category: "Templates",
+          price: 59,
+          oldPrice: 89,
+          rating: 4.99,
+          reviews: 146,
+          badge: "TRENDING",
+          badgeType: "hot",
+          formats: ["Framer Remix", "Figma File"],
+          fileSize: "185 MB",
+          description: "High-converting neo-brutalist agency & developer portfolio template with spring physics, CMS case studies, and custom cursors.",
+          deliverables: [
+            "1-Click Framer Remix Link (8 Complete Pages)",
+            "CMS-Powered Case Studies & Blog Collections",
+            "Custom Spring Scroll & Magnetic Button Overrides",
+            "Full Figma Design File Included"
+          ],
+          bgGradient: "linear-gradient(135deg, #210b3d 0%, #0d161f 100%)",
+          svgArt: `
+            <svg width="210" height="140" viewBox="0 0 210 140" fill="none">
+              <rect x="24" y="20" width="162" height="100" rx="12" fill="#0e0c14" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.5"/>
+              <path d="M55 42H155L105 82H155L55 120V82H105L55 42Z" fill="#7f00ff" stroke="#efff00" stroke-width="2" stroke-linejoin="round"/>
+            </svg>`
+        },
+        {
+          id: "creatoros-notion",
+          title: "CreatorOS Notion Hub",
+          category: "Templates",
+          price: 29,
+          oldPrice: 49,
+          rating: 4.92,
+          reviews: 410,
+          badge: "POPULAR",
+          badgeType: "new",
+          formats: ["Notion Template", "200+ Cover Icons"],
+          fileSize: "64 MB",
+          description: "All-in-one operating system for solo creators and digital product studios: launch trackers, sponsorships, finances, and SOPs.",
+          deliverables: [
+            "Complete CreatorOS Workspace (14 Linked Databases)",
+            "Automated Revenue & Sponsorship Pipeline Tracker",
+            "Content Calendar for YouTube, X & Newsletter",
+            "200+ Custom Violet & Acid Notion Icons"
+          ],
+          bgGradient: "linear-gradient(135deg, #161421 0%, #271042 100%)",
+          svgArt: `
+            <svg width="210" height="140" viewBox="0 0 210 140" fill="none">
+              <rect x="26" y="22" width="72" height="96" rx="10" fill="#1e1a2b" stroke="#7f00ff" stroke-width="2"/>
+              <rect x="110" y="22" width="74" height="44" rx="10" fill="#efff00"/>
+              <rect x="110" y="74" width="74" height="44" rx="10" fill="#1e1a2b" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.5"/>
+              <line x1="38" y1="42" x2="84" y2="42" stroke="#efff00" stroke-width="3" stroke-linecap="round"/>
+              <line x1="38" y1="58" x2="76" y2="58" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="38" y1="74" x2="80" y2="74" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`
+        },
+        {
+          id: "acidglow-shaders",
+          title: "AcidGlow Shader & LUT Pack",
+          category: "Creator Packs",
+          price: 34,
+          oldPrice: 54,
+          rating: 4.94,
+          reviews: 129,
+          badge: "CREATOR PICK",
+          badgeType: "hot",
+          formats: [".CUBE LUTs", "GLSL Shaders", "4K Overlays"],
+          fileSize: "2.4 GB",
+          description: "35 cinema-grade color LUTs, iridescent holographic grain textures, and interactive GLSL mesh gradients for video & web.",
+          deliverables: [
+            "35 Rec.709 & Log .CUBE LUTs (Premiere, DaVinci, FCPX)",
+            "24 ProRes 4K Holographic Light Leaks & Film Grain",
+            "10 Copy-Paste WebGL / GLSL Gradient Shaders",
+            "60 High-Res Abstract Mesh Wallpapers (6K)"
+          ],
+          bgGradient: "linear-gradient(135deg, #2d0059 0%, #303300 100%)",
+          svgArt: `
+            <svg width="210" height="140" viewBox="0 0 210 140" fill="none">
+              <circle cx="88" cy="70" r="42" fill="#7f00ff" fill-opacity="0.85"/>
+              <circle cx="124" cy="70" r="42" fill="#efff00" fill-opacity="0.78" style="mix-blend-mode:screen"/>
+              <rect x="28" y="22" width="154" height="96" rx="14" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.5"/>
+            </svg>`
+        },
+        {
+          id: "saas-pitch-deck",
+          title: "SaaS Launch Deck Pro",
+          category: "UI Kits",
+          price: 44,
+          oldPrice: 69,
+          rating: 4.97,
+          reviews: 215,
+          badge: "SEED READY",
+          badgeType: "new",
+          formats: ["Figma Slides", "Pitch.com", "Keynote"],
+          fileSize: "310 MB",
+          description: "85 modular investor pitch slides, Product Hunt launch graphics, and bento-grid feature mockups engineered to close rounds.",
+          deliverables: [
+            "85 Modular Pitch & Product Launch Slides",
+            "Native Figma Slides, Pitch & Keynote Files",
+            "40 Editable Device & Browser Bento Mockups",
+            "Data Visualization & Traction Chart Components"
+          ],
+          bgGradient: "linear-gradient(135deg, #13111a 0%, #2a0a52 100%)",
+          svgArt: `
+            <svg width="210" height="140" viewBox="0 0 210 140" fill="none">
+              <rect x="22" y="24" width="166" height="92" rx="12" fill="#171422" stroke="#efff00" stroke-width="2"/>
+              <polyline points="42,92 78,66 112,78 164,40" fill="none" stroke="#efff00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="164" cy="40" r="6" fill="#7f00ff" stroke="#efff00" stroke-width="2"/>
+            </svg>`
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. APPLICATION STATE
+         ---------------------------------------------------------------------- */
+      let state = {
+        activeCategory: "All",
+        searchQuery: "",
+        sortBy: "featured",
+        bundleLicense: "personal", // 'personal' ($89) or 'commercial' ($149)
+        cart: [],
+        promoApplied: false,
+        promoCode: "DRIP20"
+      };
+
+      /* ----------------------------------------------------------------------
+         3. DOM ELEMENT REFERENCES
+         ---------------------------------------------------------------------- */
+      const productsGrid = document.getElementById("productsGrid");
+      const visibleCount = document.getElementById("visibleCount");
+      const categoryFilters = document.getElementById("categoryFilters");
+      const searchInput = document.getElementById("searchInput");
+      const sortSelect = document.getElementById("sortSelect");
+
+      // Hero Showcase
+      const showcaseViewport = document.getElementById("showcaseViewport");
+      const showcaseArtwork = document.getElementById("showcaseArtwork");
+      const showcaseAssetName = document.getElementById("showcaseAssetName");
+      const showcaseAssetStats = document.getElementById("showcaseAssetStats");
+      const showcaseFormat = document.getElementById("showcaseFormat");
+      const showcaseQuickAdd = document.getElementById("showcaseQuickAdd");
+      const themeTabs = document.querySelectorAll(".theme-tab");
+
+      // Bundle
+      const licenseBtns = document.querySelectorAll(".license-btn");
+      const bundlePriceDisplay = document.getElementById("bundlePriceDisplay");
+      const bundleOldPrice = document.getElementById("bundleOldPrice");
+      const bundleLicenseLabel = document.getElementById("bundleLicenseLabel");
+      const addBundleBtn = document.getElementById("addBundleBtn");
+
+      // Modal & Cart Drawer
+      const backdrop = document.getElementById("globalBackdrop");
+      const quickViewModal = document.getElementById("quickViewModal");
+      const modalContent = document.getElementById("modalContent");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+
+      const cartDrawer = document.getElementById("cartDrawer");
+      const openCartBtn = document.getElementById("openCartBtn");
+      const closeCartBtn = document.getElementById("closeCartBtn");
+      const cartItemsContainer = document.getElementById("cartItemsContainer");
+      const cartCountBadge = document.getElementById("cartCountBadge");
+      const drawerCountBadge = document.getElementById("drawerCountBadge");
+      const cartSubtotal = document.getElementById("cartSubtotal");
+      const cartDiscount = document.getElementById("cartDiscount");
+      const discountRow = document.getElementById("discountRow");
+      const cartTotal = document.getElementById("cartTotal");
+      const promoInput = document.getElementById("promoInput");
+      const applyPromoBtn = document.getElementById("applyPromoBtn");
+      const promoMessage = document.getElementById("promoMessage");
+      const checkoutBtn = document.getElementById("checkoutBtn");
+      const cartFooter = document.getElementById("cartFooter");
+
+      // Toast & Mobile Nav
+      const toast = document.getElementById("toast");
+      const toastText = document.getElementById("toastText");
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileNav = document.getElementById("mobileNav");
+
+      /* ----------------------------------------------------------------------
+         4. TOAST HELPER
+         ---------------------------------------------------------------------- */
+      let toastTimer = null;
+      function showToast(message) {
+        toastText.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 2800);
+      }
+
+      /* ----------------------------------------------------------------------
+         5. HERO INTERACTIVE PREVIEW WIDGET
+         ---------------------------------------------------------------------- */
+      const HERO_THEMES = {
+        violet: {
+          modeClass: "mode-violet",
+          productId: "chromaui-system",
+          format: "FIGMA + REACT + TOKENS",
+          name: "ChromaUI Design System",
+          stats: "420+ Auto-Layout Components & Tokens",
+          btnText: "Add $49",
+          art: PRODUCTS[0].svgArt
+        },
+        acid: {
+          modeClass: "mode-acid",
+          productId: "hyper3d-icons",
+          format: "BLENDER + GLB + 4K PNG",
+          name: "Hyper3D Brutalist Icons",
+          stats: "90 Quad-Mesh 3D Objects & Shaders",
+          btnText: "Add $39",
+          art: PRODUCTS[1].svgArt
+        },
+        cyber: {
+          modeClass: "mode-cyber",
+          productId: "kinetic-framer",
+          format: "FRAMER REMIX + FIGMA",
+          name: "Kinetic Framer Portfolio",
+          stats: "8 Spring-Animated Studio Pages",
+          btnText: "Add $59",
+          art: PRODUCTS[2].svgArt
+        }
+      };
+
+      let activeHeroProductId = "chromaui-system";
+
+      function setHeroTheme(themeKey) {
+        const cfg = HERO_THEMES[themeKey];
+        if (!cfg) return;
+        showcaseViewport.className = "showcase-viewport " + cfg.modeClass;
+        showcaseFormat.textContent = cfg.format;
+        showcaseAssetName.textContent = cfg.name;
+        showcaseAssetStats.textContent = cfg.stats;
+        showcaseQuickAdd.textContent = cfg.btnText;
+        showcaseArtwork.innerHTML = cfg.art;
+        activeHeroProductId = cfg.productId;
+      }
+
+      themeTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          themeTabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          setHeroTheme(tab.dataset.theme);
+        });
+      });
+
+      showcaseQuickAdd.addEventListener("click", () => {
+        const item = PRODUCTS.find((p) => p.id === activeHeroProductId);
+        if (item) addToCart(item);
+      });
+
+      /* ----------------------------------------------------------------------
+         6. CATALOG FILTERING, SORTING & RENDERING
+         ---------------------------------------------------------------------- */
+      function getFilteredProducts() {
+        let filtered = PRODUCTS.filter((product) => {
+          const matchesCat =
+            state.activeCategory === "All" || product.category === state.activeCategory;
+          const q = state.searchQuery.trim().toLowerCase();
+          const matchesSearch =
+            !q ||
+            product.title.toLowerCase().includes(q) ||
+            product.description.toLowerCase().includes(q) ||
+            product.formats.some((f) => f.toLowerCase().includes(q));
+          return matchesCat && matchesSearch;
+        });
+
+        if (state.sortBy === "price-asc") {
+          filtered.sort((a, b) => a.price - b.price);
+        } else if (state.sortBy === "price-desc") {
+          filtered.sort((a, b) => b.price - a.price);
+        } else if (state.sortBy === "rating") {
+          filtered.sort((a, b) => b.rating - a.rating);
+        }
+
+        return filtered;
+      }
+
+      function renderProducts() {
+        const items = getFilteredProducts();
+        visibleCount.textContent = items.length;
+
+        if (items.length === 0) {
+          productsGrid.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align:center; padding: 56px 20px; background: var(--bg-card); border: 1.5px dashed var(--border-strong); border-radius: var(--radius-lg);">
+              <h3 class="font-display" style="font-size:1.35rem; margin-bottom:8px;">No matching drops found</h3>
+              <p class="text-muted" style="margin-bottom:18px;">Try clearing your search filter or switching categories.</p>
+              <button id="resetFiltersBtn" class="btn btn-accent btn-sm">Reset Filters</button>
+            </div>
+          `;
+          const resetBtn = document.getElementById("resetFiltersBtn");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", () => {
+              state.activeCategory = "All";
+              state.searchQuery = "";
+              searchInput.value = "";
+              document.querySelectorAll(".filter-pill").forEach((p) => {
+                p.classList.toggle("active", p.dataset.category === "All");
+              });
+              renderProducts();
+            });
+          }
+          return;
+        }
+
+        productsGrid.innerHTML = items
+          .map(
+            (product) => `
+          <article class="product-card">
+            <div class="product-thumb" style="background: ${product.bgGradient};">
+              <span class="product-badge ${product.badgeType === "hot" ? "badge-hot" : "badge-new"}">
+                ${product.badge}
+              </span>
+              ${product.svgArt}
+              <button class="quick-view-overlay-btn" data-quickview="${product.id}" aria-label="Quick preview ${product.title}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span>Quick View</span>
+              </button>
+            </div>
+
+            <div class="product-body">
+              <div class="product-meta-top">
+                <span class="product-cat">${product.category}</span>
+                <span class="product-rating">
+                  <span style="color:var(--accent);">★</span> ${product.rating} (${product.reviews})
+                </span>
+              </div>
+
+              <h3 class="product-title" data-quickview="${product.id}">${product.title}</h3>
+              <p class="product-desc">${product.description}</p>
+
+              <div class="format-tags">
+                ${product.formats.map((fmt) => `<span class="format-tag">${fmt}</span>`).join("")}
+              </div>
+
+              <div class="product-footer">
+                <div class="product-price-wrap">
+                  <span class="product-price">$${product.price}</span>
+                  <span class="product-old-price">$${product.oldPrice}</span>
+                </div>
+                <button class="btn btn-primary btn-sm" data-add="${product.id}">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+        `
+          )
+          .join("");
+      }
+
+      // Event Delegation on Products Grid
+      productsGrid.addEventListener("click", (e) => {
+        const quickBtn = e.target.closest("[data-quickview]");
+        if (quickBtn) {
+          const prod = PRODUCTS.find((p) => p.id === quickBtn.dataset.quickview);
+          if (prod) openQuickView(prod);
+          return;
+        }
+
+        const addBtn = e.target.closest("[data-add]");
+        if (addBtn) {
+          const prod = PRODUCTS.find((p) => p.id === addBtn.dataset.add);
+          if (prod) addToCart(prod);
+        }
+      });
+
+      // Category Filter Pills
+      categoryFilters.addEventListener("click", (e) => {
+        const pill = e.target.closest(".filter-pill");
+        if (!pill) return;
+        document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        state.activeCategory = pill.dataset.category;
+        renderProducts();
+      });
+
+      // Search & Sort Listeners
+      searchInput.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        renderProducts();
+      });
+
+      sortSelect.addEventListener("change", (e) => {
+        state.sortBy = e.target.value;
+        renderProducts();
+      });
+
+      /* ----------------------------------------------------------------------
+         7. QUICK-VIEW MODAL
+         ---------------------------------------------------------------------- */
+      function openQuickView(product) {
+        modalContent.innerHTML = `
+          <div class="modal-grid">
+            <div>
+              <div class="modal-artwork" style="background: ${product.bgGradient};">
+                ${product.svgArt}
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-top:14px; padding:12px 14px; background:var(--bg-elevated); border-radius:var(--radius-sm); font-size:0.84rem;">
+                <span class="text-muted">Archive Size: <strong style="color:#fff;">${product.fileSize}</strong></span>
+                <span class="text-muted">Rating: <strong class="text-accent">★ ${product.rating}</strong></span>
+              </div>
+            </div>
+
+            <div>
+              <span class="section-tag" style="margin-bottom:10px;">${product.category}</span>
+              <h3 id="modalTitle" class="font-display" style="font-size:1.65rem; line-height:1.18; margin-bottom:10px;">${product.title}</h3>
+              <p class="text-muted" style="font-size:0.94rem;">${product.description}</p>
+
+              <h4 class="font-display" style="font-size:0.92rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--accent); margin-top:18px;">
+                What's Inside The ZIP:
+              </h4>
+              <ul class="deliverables-list">
+                ${product.deliverables
+                  .map(
+                    (d) => `
+                  <li>
+                    <span style="color:var(--accent); font-weight:800;">✓</span>
+                    <span>${d}</span>
+                  </li>`
+                  )
+                  .join("")}
+              </ul>
+
+              <div class="format-tags" style="margin-bottom:22px;">
+                ${product.formats.map((f) => `<span class="format-tag">${f}</span>`).join("")}
+              </div>
+
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:16px; border-top:1px solid var(--border);">
+                <div>
+                  <span class="font-display" style="font-size:1.75rem; font-weight:800;">$${product.price}</span>
+                  <span style="text-decoration:line-through; color:var(--text-muted); margin-left:6px;">$${product.oldPrice}</span>
+                </div>
+                <button id="modalAddBtn" class="btn btn-accent">
+                  Add to Cart — $${product.price}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("modalAddBtn").addEventListener("click", () => {
+          addToCart(product);
+          closeAllOverlays();
+          openCartDrawer();
+        });
+
+        backdrop.classList.add("open");
+        quickViewModal.classList.add("open");
+      }
+
+      /* ----------------------------------------------------------------------
+         8. BUNDLE LICENSE TOGGLE & ADD TO CART
+         ---------------------------------------------------------------------- */
+      licenseBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          licenseBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.bundleLicense = btn.dataset.license;
+
+          if (state.bundleLicense === "personal") {
+            bundlePriceDisplay.textContent = "$89";
+            bundleOldPrice.textContent = "$314";
+            bundleLicenseLabel.textContent = "Personal & Freelance License";
+          } else {
+            bundlePriceDisplay.textContent = "$149";
+            bundleOldPrice.textContent = "$599";
+            bundleLicenseLabel.textContent = "Studio / Team License (Up to 5 Seats)";
+          }
+        });
+      });
+
+      addBundleBtn.addEventListener("click", () => {
+        const isCommercial = state.bundleLicense === "commercial";
+        const bundleItem = {
+          id: isCommercial ? "dripkit-vault-team" : "dripkit-vault-solo",
+          title: isCommercial
+            ? "DripKit Unlimited Vault (Team 5-Seat)"
+            : "DripKit Unlimited Vault (Solo Pass)",
+          price: isCommercial ? 149 : 89,
+          formats: ["All Current + Future Drops"]
+        };
+        addToCart(bundleItem);
+        openCartDrawer();
+      });
+
+      /* ----------------------------------------------------------------------
+         9. SHOPPING CART LOGIC, PROMO CODE & SIMULATED CHECKOUT
+         ---------------------------------------------------------------------- */
+      function addToCart(product) {
+        const exists = state.cart.some((item) => item.id === product.id);
+        if (exists) {
+          showToast(`"${product.title}" is already in your cart!`);
+          return;
+        }
+        state.cart.push({
+          id: product.id,
+          title: product.title,
+          price: product.price,
+          format: product.formats ? product.formats[0] : "Digital License"
+        });
+        updateCartUI();
+        showToast(`Added "${product.title}" to cart`);
+      }
+
+      function removeFromCart(productId) {
+        state.cart = state.cart.filter((item) => item.id !== productId);
+        updateCartUI();
+      }
+
+      function updateCartUI() {
+        const count = state.cart.length;
+        cartCountBadge.textContent = count;
+        drawerCountBadge.textContent = count;
+
+        // Restore footer visibility if coming back from checkout success
+        cartFooter.style.display = count > 0 ? "block" : "none";
+
+        if (count === 0) {
+          cartItemsContainer.innerHTML = `
+            <div style="text-align:center; padding:60px 16px;">
+              <div style="font-size:2.4rem; margin-bottom:12px;">🛒</div>
+              <h4 class="font-display" style="font-size:1.15rem; margin-bottom:6px;">Your DripKit cart is empty</h4>
+              <p class="text-muted" style="font-size:0.9rem; margin-bottom:20px;">Explore UI kits, 3D icons, and Framer templates to get started.</p>
+              <button id="emptyBrowseBtn" class="btn btn-accent btn-sm">Browse Drops</button>
+            </div>
+          `;
+          const emptyBtn = document.getElementById("emptyBrowseBtn");
+          if (emptyBtn) {
+            emptyBtn.addEventListener("click", () => {
+              closeAllOverlays();
+              document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+            });
+          }
+          return;
+        }
+
+        cartItemsContainer.innerHTML = state.cart
+          .map(
+            (item) => `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <h5>${item.title}</h5>
+              <div class="cart-item-meta">${item.format} • Commercial License</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="font-display" style="font-weight:800; font-size:1.05rem; margin-bottom:4px;">$${item.price}</div>
+              <button class="remove-item-btn" data-remove="${item.id}">Remove</button>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+
+        // Calculate Totals
+        const subtotal = state.cart.reduce((sum, item) => sum + item.price, 0);
+        const discount = state.promoApplied ? Math.round(subtotal * 0.2) : 0;
+        const total = subtotal - discount;
+
+        cartSubtotal.textContent = `$${subtotal}`;
+        if (state.promoApplied) {
+          discountRow.style.display = "flex";
+          cartDiscount.textContent = `-$${discount}`;
+        } else {
+          discountRow.style.display = "none";
+        }
+        cartTotal.textContent = `$${total}`;
+      }
+
+      cartItemsContainer.addEventListener("click", (e) => {
+        const remBtn = e.target.closest("[data-remove]");
+        if (remBtn) {
+          removeFromCart(remBtn.dataset.remove);
+        }
+      });
+
+      // Promo Code Application (DRIP20)
+      applyPromoBtn.addEventListener("click", () => {
+        const entered = promoInput.value.trim().toUpperCase();
+        if (entered === "DRIP20") {
+          state.promoApplied = true;
+          promoMessage.style.color = "var(--accent)";
+          promoMessage.textContent = "✓ Code DRIP20 applied! 20% off unlocked.";
+          updateCartUI();
+        } else {
+          state.promoApplied = false;
+          promoMessage.style.color = "#ff6b81";
+          promoMessage.textContent = "Invalid code. Hint: Try DRIP20";
+          updateCartUI();
+        }
+      });
+
+      // Simulated Instant Checkout Flow
+      checkoutBtn.addEventListener("click", () => {
+        if (state.cart.length === 0) return;
+        const purchasedItems = [...state.cart];
+        state.cart = [];
+        state.promoApplied = false;
+        promoInput.value = "";
+        promoMessage.textContent = "";
+        cartCountBadge.textContent = "0";
+        drawerCountBadge.textContent = "0";
+        cartFooter.style.display = "none";
+
+        cartItemsContainer.innerHTML = `
+          <div style="padding:24px 12px; text-align:center;">
+            <div style="width:58px; height:58px; border-radius:50%; background:var(--accent); color:var(--text-dark); display:inline-flex; align-items:center; justify-content:center; font-size:1.7rem; font-weight:800; margin-bottom:16px; box-shadow:0 0 24px var(--accent-glow);">
+              ✓
+            </div>
+            <h4 class="font-display" style="font-size:1.4rem; margin-bottom:8px;">Payment Verified!</h4>
+            <p class="text-muted" style="font-size:0.9rem; margin-bottom:22px;">
+              Your digital licenses and source archives are unlocked and ready for instant download.
+            </p>
+
+            <div style="display:flex; flex-direction:column; gap:10px; text-align:left; margin-bottom:24px;">
+              ${purchasedItems
+                .map(
+                  (item) => `
+                <div style="padding:12px 14px; background:var(--bg-elevated); border:1px solid var(--accent); border-radius:var(--radius-sm); display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                  <div>
+                    <div class="font-display" style="font-weight:700; font-size:0.9rem;">${item.title}</div>
+                    <div style="font-size:0.75rem; color:var(--text-muted);">License Key: DK-${Math.floor(100000 + Math.random() * 900000)}</div>
+                  </div>
+                  <button class="btn btn-accent btn-sm mock-dl-btn" data-title="${item.title}">
+                    ↓ ZIP
+                  </button>
+                </div>`
+                )
+                .join("")}
+            </div>
+
+            <button id="continueShoppingBtn" class="btn btn-outline" style="width:100%;">Back to Storefront</button>
+          </div>
+        `;
+
+        document.querySelectorAll(".mock-dl-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            showToast(`Downloading ${btn.dataset.title}.zip...`);
+          });
+        });
+
+        document.getElementById("continueShoppingBtn").addEventListener("click", () => {
+          closeAllOverlays();
+          updateCartUI();
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         10. DRAWER, MODAL, FAQ & MOBILE MENU CONTROLS
+         ---------------------------------------------------------------------- */
+      function openCartDrawer() {
+        backdrop.classList.add("open");
+        cartDrawer.classList.add("open");
+      }
+
+      function closeAllOverlays() {
+        backdrop.classList.remove("open");
+        cartDrawer.classList.remove("open");
+        quickViewModal.classList.remove("open");
+      }
+
+      openCartBtn.addEventListener("click", openCartDrawer);
+      closeCartBtn.addEventListener("click", closeAllOverlays);
+      closeModalBtn.addEventListener("click", closeAllOverlays);
+      backdrop.addEventListener("click", closeAllOverlays);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeAllOverlays();
+      });
+
+      // FAQ Accordion
+      document.getElementById("faqList").addEventListener("click", (e) => {
+        const qBtn = e.target.closest(".faq-question");
+        if (!qBtn) return;
+        const item = qBtn.parentElement;
+        const isActive = item.classList.contains("active");
+        document.querySelectorAll(".faq-item").forEach((el) => el.classList.remove("active"));
+        if (!isActive) item.classList.add("active");
+      });
+
+      // Mobile Navigation Toggle
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileNav.classList.toggle("open");
+      });
+
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileNav.classList.remove("open");
+        });
+      });
+
+      // Newsletter Form Submission
+      document.getElementById("newsletterForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const emailInput = document.getElementById("newsletterEmail");
+        const feedback = document.getElementById("newsletterFeedback");
+        if (emailInput.value.trim()) {
+          feedback.textContent = "⚡ Welcome to the Drop List! Check your inbox for a free icon pack.";
+          emailInput.value = "";
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         11. INITIALIZE STOREFRONT ON LOAD
+         ---------------------------------------------------------------------- */
+      setHeroTheme("violet");
+      renderProducts();
+      updateCartUI();
+    })();
+  </script>
+</body>
+</html>
